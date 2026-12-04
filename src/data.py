@@ -25,6 +25,14 @@ NYC_LAT, NYC_LON = (40.45, 40.95), (-74.30, -73.65)
 def load(path: str) -> pd.DataFrame:
     """Read the CSV and return one row per crash with the target and raw features."""
     df = pd.read_csv(path, usecols=USE_COLS, dtype=str, low_memory=False)
+    return prepare(df)
+
+
+def prepare(df: pd.DataFrame) -> pd.DataFrame:
+    """Build the target and features from raw rows (all columns as strings, named as in the CSV).
+    Used for the CSV in training and for single crash reports in the API, so both get exactly
+    the same processing."""
+    # ---- target: anyone injured or killed ----
 
     # ---- target: anyone injured or killed ----
     counts = df[INJURY_COLS].apply(pd.to_numeric, errors="coerce").fillna(0)
@@ -35,7 +43,7 @@ def load(path: str) -> pd.DataFrame:
     time = pd.to_datetime(df["CRASH TIME"], format="%H:%M", errors="coerce")
     out["YEAR"] = date.dt.year
     out["MONTH"] = date.dt.month
-    out["DAY_OF_WEEK"] = date.dt.dayofweek
+    out["DAY_OF_WEEK"] = date.dt.day_of_week
     out["HOUR"] = time.dt.hour
     out["IS_WEEKEND"] = out["DAY_OF_WEEK"].isin([5, 6]).astype(int)
     out["IS_LATE_NIGHT"] = out["HOUR"].between(0, 5).astype(int)   # 12 AM to 5 AM

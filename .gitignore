@@ -6,3 +6,4 @@ data/
 crash_hotspot_map.html
 .DS_Store
 Thumbs.db
+.pytest_cache/

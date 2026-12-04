@@ -1,0 +1,88 @@
+{
+ "model": "LightGBM, trained on NYC crashes up to 2024",
+ "version": "2026-12-03",
+ "train_rows": 2147231,
+ "test": {
+  "years": "2025-2026",
+  "roc_auc": 0.7472974643556445,
+  "pr_auc": 0.7257620712818872
+ },
+ "thresholds": {
+  "high_recall": {
+   "value": 0.4349914230108371,
+   "test_precision": 0.5526445964738713,
+   "test_recall": 0.8246107567612734
+  },
+  "balanced": {
+   "value": 0.5551813350705112,
+   "test_precision": 0.6136063408190224,
+   "test_recall": 0.6598195136896639
+  }
+ },
+ "known_values": {
+  "borough": [
+   "BRONX",
+   "BROOKLYN",
+   "MANHATTAN",
+   "QUEENS",
+   "STATEN ISLAND",
+   "UNKNOWN",
+   "other"
+  ],
+  "vehicle_type": [
+   "2 dr sedan",
+   "4 dr sedan",
+   "ambulance",
+   "bike",
+   "box truck",
+   "bus",
+   "convertible",
+   "dump",
+   "e-bike",
+   "large com veh(6 or more tires)",
+   "livery vehicle",
+   "missing",
+   "motorcycle",
+   "other",
+   "passenger vehicle",
+   "pick-up truck",
+   "pk",
+   "sedan",
+   "small com veh(4 tires)",
+   "sport utility / station wagon",
+   "station wagon/sport utility vehicle",
+   "taxi",
+   "tractor truck diesel",
+   "unknown",
+   "van"
+  ],
+  "contributing_factor": [
+   "aggressive driving/road rage",
+   "alcohol involvement",
+   "backing unsafely",
+   "driver inattention/distraction",
+   "driver inexperience",
+   "failure to yield right-of-way",
+   "fatigued/drowsy",
+   "following too closely",
+   "lost consciousness",
+   "other",
+   "other vehicular",
+   "outside car distraction",
+   "oversized vehicle",
+   "passing or lane usage improper",
+   "passing too closely",
+   "pavement slippery",
+   "pedestrian/bicyclist/other pedestrian error/confusion",
+   "physical disability",
+   "prescription medication",
+   "reaction to uninvolved vehicle",
+   "traffic control disregarded",
+   "turning improperly",
+   "unsafe lane changing",
+   "unsafe speed",
+   "unspecified",
+   "view obstructed/limited"
+  ]
+ }
+}
