@@ -9,3 +9,5 @@ folium
 jupyter
 fastapi
 uvicorn
+pytest
+httpx
